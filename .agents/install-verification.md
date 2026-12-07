@@ -128,7 +128,7 @@ anon() {
 
 anon claude plugin marketplace add Dbaker1298/skills --scope project
 anon claude plugin install david-baker-skills@dbaker1298 --scope project -y
-anon npx --yes skills@latest add Dbaker1298/skills --skill wait-what --agent '*' -y
+anon npx --yes skills@latest add Dbaker1298/skills --skill wait-what --agent universal claude-code -y
 ```
 
 `GIT_SSH_COMMAND=/bin/false` makes every SSH attempt fail, so a route that
@@ -214,3 +214,30 @@ route, so it shows what the commands do, not that the anonymous HTTPS
 fallback still works; that was last proved on 2026-08-30. Nor was the
 skills.sh run stale, so what `update` does to a skill edited in place is
 untested, and the block makes no claim about it.
+
+## Results, 2026-12-06: the skills.sh commands
+
+Run against `cd68161` (0.4.1), anonymously from `/tmp/skills-anon-sandbox/`
+under the `anon` prefix above, each install into a fresh `git init` project.
+
+| Check | Result |
+| --- | --- |
+| `add --skill wait-what --agent '*' -y` | Installed, and also wrote a stray `agent/skills/wait-what/` at the project root, for the agent Eve |
+| `add --skill wait-what -y`, no `--agent` | Same stray folder: with no remembered selection, the default is every agent |
+| `add --skill wait-what --agent universal claude-code -y` | Passed. Only `.agents/skills/wait-what/` and its `.claude/skills/` symlink |
+| `update -p`, then `update -p wait-what`, no terminal | Passed. `All project skills are up to date`, and a list of the 32 skills not installed |
+| Plugin: `marketplace add`, `install`, `marketplace update`, then `plugin update` with and without `--scope project` | Passed over the anonymous HTTPS fallback. Both updates: `already at the latest version (0.4.1)` |
+
+**Finding: `--agent '*'` writes into the project root.** One of the agents it
+selects keeps its skills in a top-level `agent/` folder, so every single-skill
+install left one behind. Leaving `--agent` out only avoids it on a machine
+that remembers an earlier selection. The single-skill block now names
+`universal` (the shared `.agents/skills` folder) and `claude-code` instead.
+
+**Finding: bare `update` asks for a scope at a terminal.** Its `--help` says
+`-y` skips a scope prompt, and `-p` chooses the project directly. The
+updating block now passes `-p`. `update` also reports skills added to the
+repository since the install but does not install them, so the block points
+at the single-skill command for those.
+
+**Not proved:** the scope prompt itself, since every run here had no terminal.

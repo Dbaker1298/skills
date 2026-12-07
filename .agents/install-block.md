@@ -44,9 +44,11 @@ An update arrives only with a new version number, so when `plugin update` report
 **skills.sh.** From the project you installed into, update every skill, or name the ones you want:
 
 ```bash
-npx skills@latest update
-npx skills@latest update <name>
+npx skills@latest update -p
+npx skills@latest update -p <name>
 ```
+
+`-p` keeps it to this project's skills instead of asking which scope to update. It also lists any skills added here since you installed, without installing them: add the ones you want with `npx skills@latest add Dbaker1298/skills --skill <name> --agent universal claude-code -y`.
 
 </canonical-block>
 
@@ -69,12 +71,10 @@ Pick the skills you want, and which coding agents to install them on. **The menu
 <canonical-block name="skills-sh-one-skill">
 
 ```bash
-npx skills@latest add Dbaker1298/skills --skill <name> --agent '*' -y
+npx skills@latest add Dbaker1298/skills --skill <name> --agent universal claude-code -y
 ```
 
-```bash
-npx skills@latest update <name>
-```
+`universal` is the shared `.agents/skills` folder that Codex, Cursor, Amp and most other agents read; `claude-code` links it into `.claude/skills`. Name another agent alongside them if yours is not one of those. `--agent '*'` also writes a stray top-level `agent/` folder into the project.
 
 </canonical-block>
 
