@@ -1,6 +1,6 @@
 {
   "name": "david-baker-skills",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "David Baker's agent skills: grilling, spec/ticket flows, TDD, code review, domain modelling and more. General engineering practice, from a platform engineer.",
   "author": {
     "name": "David Baker"
@@ -22,6 +22,7 @@
     "./skills/engineering/triage",
     "./skills/engineering/improve-codebase-architecture",
     "./skills/engineering/setup-david-baker-skills",
+    "./skills/engineering/update-my-skills",
     "./skills/engineering/tdd",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
