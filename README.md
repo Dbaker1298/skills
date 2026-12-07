@@ -53,7 +53,7 @@ Use the same installer, on any agent, including Claude Code:
 npx skills@latest add Dbaker1298/skills
 ```
 
-It writes the skills into your repo as ordinary files you own and can edit. Nothing updates behind your back; pull the latest changes for a skill when you want them with `npx skills@latest update <name>`.
+It writes the skills into your repo as ordinary files you own and can edit. Nothing updates behind your back; pull the latest changes when you want them: see [Updating](#updating).
 
 </details>
 
@@ -83,9 +83,11 @@ An update arrives only with a new version number, so when `plugin update` report
 **skills.sh.** From the project you installed into, update every skill, or name the ones you want:
 
 ```bash
-npx skills@latest update
-npx skills@latest update <name>
+npx skills@latest update -p
+npx skills@latest update -p <name>
 ```
+
+`-p` keeps it to this project's skills instead of asking which scope to update. It also lists any skills added here since you installed, without installing them: add the ones you want with `npx skills@latest add Dbaker1298/skills --skill <name> --agent universal claude-code -y`.
 
 ## What the skills are for
 
