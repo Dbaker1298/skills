@@ -9,25 +9,26 @@ Bring this repo's install of `Dbaker1298/skills` up to the latest version and la
 ## 1. Check the install
 
 - `skills-lock.json` at the repo root lists the installed skills; the ones with `"source": "Dbaker1298/skills"` are in scope. With none, stop: this repo was not installed through skills.sh. A Claude Code plugin install leaves nothing in the repo to commit, so point the user at the **Updating** section of https://github.com/Dbaker1298/skills instead.
-- Start from a clean working tree. If `git status` shows changes, stop and list them.
+- Start from a clean working tree, apart from an install git does not track yet (`skills-lock.json`, `.agents/skills/`, `.claude/skills/`). If `git status` shows any other change, stop and list it.
 - If git does not track `skills-lock.json`, ask whether to commit the install for the first time. If the user declines, run steps 2 to 4 and skip the PR.
+- An in-scope entry with a `ref` other than `main` is pinned, and the update keeps it on that ref. List the pinned skills and ask whether to move them to `main`; leave out any the user keeps pinned.
 - Fetch https://raw.githubusercontent.com/Dbaker1298/skills/main/.claude-plugin/plugin.json. Its `version` is the target version. Its `skills` array is the **promoted** set; every other skill there is beta.
 
 ## 2. Update
 
-Branch from the default branch as `update-skills-<version>`, then run:
+Branch from the default branch as `update-skills-<version>`. Copy each in-scope skill folder to a temporary **snapshot** directory, then run:
 
 ```bash
 npx skills@latest update -p -y --source Dbaker1298/skills < /dev/null
 ```
 
-The empty stdin keeps it from prompting. Done when the output names every in-scope skill as updated or already current.
+The empty stdin keeps it from prompting. It names each skill it updated and counts the rest as current. Done when the output ends in its summary with no failed skill; on a failure, stop and show it.
 
 ## 3. Read the diff
 
-For each updated skill, write one line on what changed in its behaviour, read from `git diff`.
+For each updated skill, write one line on what changed in its behaviour, read from a diff of the snapshot against the new files.
 
-The update replaces each skill's files wholesale, so a deliberate edit this repo made to a skill shows up in the diff as a revert. Check `git log -- <skill folder>` for commits other than installs and updates, restore each such edit on top of the new version, and note it for the PR.
+The update replaces each skill's files wholesale, so a deliberate local edit to a skill shows up in that diff as a revert. Find those edits: for a tracked install, in `git log -- <skill folder>` commits other than installs and updates; for an untracked one, by asking the user which skills they edited. Restore each from the snapshot on top of the new version, and note it for the PR.
 
 ## 4. Offer new skills
 
