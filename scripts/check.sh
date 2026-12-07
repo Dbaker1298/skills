@@ -618,6 +618,10 @@ rule_plugin_version_bumped() {
 # it is absent. Every bucket is read, in-progress/ included, because skills.sh
 # serves the whole tree.
 rule_skill_frontmatter_parses() {
+  if ! command -v git >/dev/null 2>&1 || ! git rev-parse --git-dir >/dev/null 2>&1; then
+    skip "SKILL.md frontmatter unparsed: not a git working tree"
+    return
+  fi
   if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
     skip "SKILL.md frontmatter unparsed: node not found"
     return
@@ -635,6 +639,7 @@ rule_skill_frontmatter_parses() {
     const { parseDocument } = require("yaml");
     const files = fs.readFileSync(0, "utf8").split("\0").filter(Boolean);
     for (const file of files) {
+      if (!fs.existsSync(file)) continue;
       const match = fs.readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
       if (!match) { console.log(`${file}: no frontmatter block`); continue; }
       const doc = parseDocument(match[1], { strict: true, uniqueKeys: true });
