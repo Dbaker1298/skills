@@ -36,10 +36,10 @@ List the skills `Dbaker1298/skills` offers with `npx skills@latest add Dbaker129
 - **Not installed:** offer each with its one-line description, promoted skills first, the rest marked beta. Install the ones the user picks at project level:
 
   ```bash
-  npx skills@latest add Dbaker1298/skills --skill <name> -y < /dev/null
+  npx skills@latest add Dbaker1298/skills --skill <name> --agent universal claude-code -y < /dev/null
   ```
 
-  Without `--agent`, it installs for the agents this repo already uses. `--agent '*'` also writes a stray top-level `agent/` folder.
+  If the repo's existing skills sit under another agent's folder too, name that agent in `--agent` as well. `--agent '*'` writes a stray top-level `agent/` folder.
 - **Installed but no longer offered:** offer to remove each with `npx skills@latest remove <name> -y`.
 
 ## 5. Commit and open the PR

@@ -39,7 +39,7 @@ It asks first. If you decline, it still updates the files in place and skips the
 - The PR touches only `skills-lock.json` and skill folders.
 - Every updated skill has a line in the PR body saying what changed in its behaviour.
 - A deliberate local edit to a skill survives the update and is named in the PR.
-- No stray top-level `agent/` folder appears after installing a new skill.
+- A newly installed skill lands beside the existing ones, in `.agents/skills` and `.claude/skills`, with no stray top-level `agent/` folder.
 - On a repo that is already current, it opens no PR and says so.
 
 ## Where it fits
