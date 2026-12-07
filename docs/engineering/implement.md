@@ -1,6 +1,6 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a ticket, a spec, or the plan you just agreed in the conversation, and it writes the code, drives [tdd](./tdd.md) at the seams, typechecks as it goes, runs [code-review](./code-review.md) at the end, and commits to the current branch.
+`implement` builds work that has already been decided. You point it at a ticket, a spec, or the plan you just agreed in the conversation, and it writes the code, drives [tdd](./tdd.md) at the seams, typechecks as it goes, commits to the current branch, then runs [code-review](./code-review.md) and commits any fixes on top.
 
 It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh agent, which will happily redesign the work while it builds it.
 
@@ -32,13 +32,13 @@ If the tickets came from [to-tickets](./to-tickets.md), the tracker they live on
 
 A run is five beats, in order:
 
-1. Read the ticket or spec and work out the seams.
+1. Read the ticket and its spec, if it has one, and work out the seams.
 2. Drive [tdd](./tdd.md) at the pre-agreed seams, one red-green slice at a time.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
-5. Run [code-review](./code-review.md), then commit to the current branch.
+5. Commit to the current branch, then run [code-review](./code-review.md) and commit any fixes on top.
 
-One run covers one ticket. The tickets [to-tickets](./to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh context window, so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each ticket is self-contained, which is what makes the previous ticket's context disposable.
+One run covers one ticket. The tickets [to-tickets](./to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh context window, so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, which is what makes the previous ticket's context disposable.
 
 ## Pre-agreed seams
 
@@ -60,11 +60,9 @@ Not with `/implement`: one invocation, one ticket. For a whole spec in one run, 
 
 Not built in. The skill's instruction is one line, `Commit your work to the current branch.`, and there is no configuration flag and no PR mode. Worth knowing that this is eager: the code lands before you have had a chance to run it yourself, and on the current branch rather than a throwaway one. Override it in the invocation ("commit to a branch and open a PR"), or edit your local copy if you want it to be the default. When the agent does write the PR, [pr](./pr.md) shapes its body.
 
-**`code-review` says it cannot see my changes.**
+**Can I keep the review out of the run?**
 
-`code-review` reviews `git diff <fixed-point>...HEAD`, which excludes staged and working-tree changes. `implement` runs it before committing, so unless an interim commit already exists there is nothing in that diff to review. Neither side works around the other, so commit first, then review against the point you branched from.
-
-There is also a case for not wanting the review inside the run at all: see [code-review](./code-review.md) on why a fresh session reviews better than the one that wrote the diff. Running it yourself against a fixed point is a legitimate alternative to letting `implement` drive it.
+Yes. There is a case for not wanting the review inside the run at all: see [code-review](./code-review.md) on why a fresh session reviews better than the one that wrote the diff. Running it yourself against a fixed point is a legitimate alternative to letting `implement` drive it.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
@@ -90,6 +88,6 @@ Probably the ticket is too big rather than the skill being misused. A run does c
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](./to-tickets.md), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](./tdd.md), which it drives internally at each seam; and [code-review](./code-review.md), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+Its neighbours are [to-tickets](./to-tickets.md), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](./tdd.md), which it drives internally at each seam; and [code-review](./code-review.md), which it runs after committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
 
 That trust is why [wayfinder](./wayfinder.md) merges onto the chain at [to-spec](./to-spec.md) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out genuinely small.

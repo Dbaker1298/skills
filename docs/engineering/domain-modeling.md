@@ -54,6 +54,12 @@ The limit is worth knowing. It cross-references **code** and the committed `GLOS
 **My `GLOSSARY.md` is 500 lines. 1,000. 3,000. What do I do?**
 The size is a symptom, not the disease: the file has absorbed implementation detail and decisions that were never glossary material. The fix is a direct instruction: `/grill-with-docs make my GLOSSARY.md more concise and remove any implementation details from it`. Run it against a bloated file and most of it goes. Only reach for a `GLOSSARY-MAP.md` split once the file is genuinely lean and still covers two domains that a reader would not want to hold at once; splitting a bloated file just gives you several bloated files. Nothing in the skill prevents the growth in the first place, so treat trimming as periodic maintenance rather than a one-off repair.
 
+**Do I need a `GLOSSARY.md` or a `GLOSSARY-MAP.md`?**
+Start with one `GLOSSARY.md`. Count [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), not packages: a monorepo with twenty packages can share one language. Move to a `GLOSSARY-MAP.md` when the same word means different things in two parts of the repo, and both meanings are right. To make the split, run `/domain-modeling split GLOSSARY.md by bounded context`. Each context gets its own `GLOSSARY.md`, and the map at the repo root links to them.
+
+**What happens to an ADR when the code moves on?**
+It gets replaced, not amended. The code stays the source of truth for *what* the app does; an ADR only adds *why*. So the skill writes a new ADR for the new decision, lists the old approach under its Considered Options ("we did this, and dropped it, because..."), and deletes the old ADR. Git keeps it. There is no Status field to flip to superseded.
+
 **Why is it `GLOSSARY.md` and not `CONTEXT.md`?**
 It was `CONTEXT.md` (and `CONTEXT-MAP.md`) through plugin version 0.3.0. The skill says the file is "a glossary and nothing else", and `GLOSSARY.md` says exactly that, where "context" is the most overloaded word in the vocabulary once agents are involved. The cost was a weaker name for the map, since *context* is the standing domain-driven-design word for a bounded area of a model; that was judged worth paying.
 

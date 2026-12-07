@@ -35,7 +35,7 @@ What accumulates in that directory:
 | `assets/*` | Reusable components, starting with a shared stylesheet, so the lessons look like one course |
 | `NOTES.md` | Your stated teaching preferences |
 
-Two honest notes on that list. A glossary suits most topics, and `GLOSSARY-FORMAT.md` does ship in the skill directory, but `SKILL.md` links only three of its four format siblings and leaves that one out, so a glossary is something you get by asking rather than by default. And the workspace is not always created where you expect, so see the first question below before you build a long course on top of it.
+One honest note on that list: the workspace is not always created where you expect, so see the first question below before you build a long course on top of it.
 
 ## Storage strength, not fluency
 
