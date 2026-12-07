@@ -605,6 +605,64 @@ rule_plugin_version_bumped() {
   fi
 }
 
+# Every SKILL.md's frontmatter parses, and carries a name and a description.
+# skills.sh parses frontmatter with the npm `yaml` package and skips a skill
+# whose frontmatter it rejects, so an unquoted colon in a description (#55)
+# silently drops that skill from every install. Claude Code's own loader is
+# more forgiving, so `claude plugin validate` does not catch it.
+#
+# Parsed with that same package, in strict mode, so this rule rejects what the
+# installer rejects rather than what some other YAML library happens to. It is
+# the one dependency besides the Claude CLI, loaded from a global npm install
+# so the repository still needs no package manifest, and reported skipped where
+# it is absent. Every bucket is read, in-progress/ included, because skills.sh
+# serves the whole tree.
+rule_skill_frontmatter_parses() {
+  if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+    skip "SKILL.md frontmatter unparsed: node not found"
+    return
+  fi
+  local node_path
+  node_path="$(npm root -g 2>/dev/null || true)"
+  if ! NODE_PATH="$node_path" node -e 'require.resolve("yaml")' >/dev/null 2>&1; then
+    skip "SKILL.md frontmatter unparsed: the yaml npm package is not installed (npm install -g yaml@2)"
+    return
+  fi
+
+  local script
+  script='
+    const fs = require("fs");
+    const { parseDocument } = require("yaml");
+    const files = fs.readFileSync(0, "utf8").split("\0").filter(Boolean);
+    for (const file of files) {
+      const match = fs.readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (!match) { console.log(`${file}: no frontmatter block`); continue; }
+      const doc = parseDocument(match[1], { strict: true, uniqueKeys: true });
+      if (doc.errors.length > 0) {
+        console.log(`${file}: frontmatter does not parse: ${doc.errors[0].message.split("\n")[0]}`);
+        continue;
+      }
+      const data = doc.toJS();
+      for (const key of ["name", "description"]) {
+        if (typeof data?.[key] !== "string" || data[key].trim() === "") {
+          console.log(`${file}: frontmatter has no \`${key}\``);
+        }
+      }
+    }'
+
+  local output
+  if ! output="$(git ls-files -z -- ':(glob)skills/**/SKILL.md' | NODE_PATH="$node_path" node -e "$script" 2>&1)"; then
+    violation "SKILL.md frontmatter check failed to run: $output"
+    return
+  fi
+  local line
+  while IFS= read -r line; do
+    if [ -n "$line" ]; then
+      violation "$line"
+    fi
+  done <<< "$output"
+}
+
 RULES=(
   rule_manifest_entries_resolve
   rule_promoted_skills_are_wired
@@ -613,6 +671,7 @@ RULES=(
   rule_no_upstream_identity
   rule_no_em_dashes
   rule_plugin_version_bumped
+  rule_skill_frontmatter_parses
 )
 
 # A rule that fails outright is reported as a violation rather than allowed to
