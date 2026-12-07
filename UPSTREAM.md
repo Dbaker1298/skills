@@ -6,7 +6,17 @@ reviewed manually rather than merged.
 
 ## Last reviewed upstream commit
 
-`5863806dd4e15c63174bee4e7515a4256792ecfa`, reviewed 2026-11-12. Upstream `main` had moved by one merged PR, a
+`3e16bfae7f8810fc16e49adce5e7fe0773c79762`, reviewed 2026-12-06. Ported the behaviour fixes to the promoted
+skills: `code-review` now reviews uncommitted work, `implement` commits before
+reviewing, `implement-spec` delegates debugging and finishes its PR,
+`domain-modeling` replaces rather than supersedes ADRs, the setup skill decides
+on bounded contexts rather than monorepo signals, `handoff` dates its document,
+and smaller edits across the rest. Hand-merged the `chief-of-staff` rewrite
+(delegate and remember) into the promoted copy. Added `perfect-docs` to
+`in-progress/` (#57). Declined: the edit to the skill that ADR 0004 dropped, and upstream's frontmatter CI and
+changesets. `software-factory`'s frontmatter fix was already made here.
+
+Previous review: `5863806dd4e15c63174bee4e7515a4256792ecfa`, 2026-11-12. Upstream `main` had moved by one merged PR, a
 wording fix to `software-factory` (#1416), which is ported. No new skills. The
 `CONTEXT.md` to `GLOSSARY.md` rename, declined at both reviews below, is now
 adopted, together with the setup skill's offer to migrate a legacy file (#52).
@@ -27,7 +37,7 @@ rename, and the removal of `resolving-merge-conflicts`.
 
 ```sh
 git fetch upstream
-git diff 5863806dd4e15c63174bee4e7515a4256792ecfa..upstream/main -- skills/ docs/
+git diff 3e16bfae7f8810fc16e49adce5e7fe0773c79762..upstream/main -- skills/ docs/
 ```
 
 Start from the SHA recorded above, not the seed. Read the diff, port anything worth having by hand, then update the SHA and date
