@@ -27,7 +27,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install -g @anthropic-ai/claude-code
+      # The frontmatter rule parses with the npm `yaml` package, the parser the
+      # skills.sh installer uses, loaded from the global install because this
+      # repository has no package manifest.
+      - run: npm install -g @anthropic-ai/claude-code yaml@2
 
       - name: scripts/check.sh
         run: CHECK_REQUIRE_ALL=1 ./scripts/check.sh

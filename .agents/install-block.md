@@ -50,6 +50,8 @@ npx skills@latest update -p <name>
 
 `-p` keeps it to this project's skills instead of asking which scope to update. It also lists any skills added here since you installed, without installing them: add the ones you want with `npx skills@latest add Dbaker1298/skills --skill <name> --agent universal claude-code -y`.
 
+Or let a skill do all of that: with `update-my-skills` installed in the project, run `/update-my-skills`. It updates the skills, sums up what changed in each, keeps any edits you made to them, offers the new ones, and opens a PR with the result.
+
 </canonical-block>
 
 ## Codex, and other agents: skills.sh
