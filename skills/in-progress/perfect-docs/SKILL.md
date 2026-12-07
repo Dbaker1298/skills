@@ -58,7 +58,7 @@ Read a topic file when the work touches that area.
 Each runs in CI and fails the build on a violation.
 
 1. **Examples**: every code block is checked by the project's compiler or type checker against the current source. See [`examples.md`](examples.md).
-2. **Coverage**: every public export has an entry, and every entry names a public export. See [`reference.md`](reference.md).
+2. **Coverage**: every public export has an entry, and every entry names a public export or a defined option. See [`reference.md`](reference.md).
 3. **Cross-links**: every export mention in Learn and Guides links to its entry, and every entry links to Learn. See [`links.md`](links.md).
 4. **Links**: every internal link and anchor resolves. See [`links.md`](links.md).
 5. **Redirects**: every page or anchor that leaves the URL list has a redirect or alias. See [`links.md`](links.md).

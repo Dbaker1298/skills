@@ -19,6 +19,6 @@ Things with no export (configuration files, CLI flags, environment variables) ge
 The check runs both ways:
 
 - It lists the package's public exports from its entry points, with the language's own tooling (the compiler, a module graph). Every export with no entry fails.
-- It lists every entry. Every entry whose name is not a public export fails, so a rename or a deletion cannot leave a stale entry.
+- It lists every entry. An export entry whose name is not a public export fails, and so does a non-export entry whose option is no longer defined, so a rename or a deletion cannot leave a stale entry.
 
 "Public" means what the package exposes to its users, not every symbol in the source. The check reads the code's exports, never its comments.

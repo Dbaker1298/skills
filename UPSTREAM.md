@@ -15,6 +15,11 @@ and smaller edits across the rest. Hand-merged the `chief-of-staff` rewrite
 (delegate and remember) into the promoted copy. Added `perfect-docs` to
 `in-progress/` (#57). Declined: the edit to the skill that ADR 0004 dropped, and upstream's frontmatter CI and
 changesets. `software-factory`'s frontmatter fix was already made here.
+Review of that port changed four passages away from upstream's text:
+`chief-of-staff`'s retro step offers its picks instead of pursuing them,
+matching its own after-friction rule, and `perfect-docs` takes its redirect
+baseline from the default branch, keeps moved anchors with a stub on a page
+that stays, and checks non-export Reference entries against their options.
 
 Previous review: `5863806dd4e15c63174bee4e7515a4256792ecfa`, 2026-11-12. Upstream `main` had moved by one merged PR, a
 wording fix to `software-factory` (#1416), which is ported. No new skills. The

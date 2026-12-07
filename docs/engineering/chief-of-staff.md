@@ -43,7 +43,7 @@ When a task hits **friction** (a workaround, a retry, a blocked step), the coord
 
 **How does a user-invoked skill run `retro` and `implement-spec`, which are user-invoked too?**
 
-It doesn't invoke them. It reads their `SKILL.md` files from the sibling folders and follows them as procedures. This is the one place in the set that reaches across folders like this, because no harness lets one user-invoked skill fire another. One change applies: where `retro` would hand its candidates to you, the coordinator decides which to pursue and pursues them.
+It doesn't invoke them. It reads their `SKILL.md` files from the sibling folders and follows them as procedures. This is the one place in the set that reaches across folders like this, because no harness lets one user-invoked skill fire another. One change applies: where `retro` would hand you every candidate, the coordinator picks the ones worth pursuing and offers you those. It delegates only the ones you accept, the same as any other change to your setup.
 
 **Does it set up recurring jobs on its own?**
 

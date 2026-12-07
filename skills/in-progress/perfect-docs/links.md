@@ -18,10 +18,10 @@ Every internal link resolves to a page that exists, and every anchor to a headin
 
 The repo commits a list of every published URL: every page and every heading anchor. The build regenerates it, so a rename shows up as a diff in review.
 
-The redirects check compares the regenerated list with the committed one:
+The redirects check compares the regenerated list with the list as last published, the copy on the default branch. A change that commits its own regenerated list already matches it, so that copy cannot be the baseline:
 
 - A page that leaves the list needs a redirect to its new home.
-- An anchor that leaves the list needs an alias on its new heading. A server cannot redirect a fragment.
+- An anchor that leaves the list needs a home on the page its URL still opens. A server cannot redirect a fragment. If its page redirects, an alias on the new heading carries it. If its page stays, leave a short stub heading there that keeps the old anchor and links to the new home.
 - A page or anchor with no new home (a deleted export) redirects to its nearest parent page.
 
 Redirects and aliases stay for good. A link in an old tweet or answer keeps working.
