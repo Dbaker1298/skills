@@ -303,7 +303,11 @@ rule_no_orphaned_docs_pages() {
 # suppressed. The bullet is U+276F, spelt as bytes for the same reason the em
 # dash is: so the character itself stays out of this file's prose.
 validator_findings() {
-  grep $'\xe2\x9d\xaf' |
+  # Newer CLIs end the report with a "Provides:" inventory of the plugin's
+  # skills, bulleted with the same marker as a finding. It lists what the
+  # plugin ships rather than anything wrong with it, so reading stops there.
+  awk '/^Provides:/ { exit } { print }' |
+    grep $'\xe2\x9d\xaf' |
     grep -v -e 'CLAUDE.md at the plugin root is not loaded as project context' \
       -e 'This folder also holds a marketplace manifest' || true
 }

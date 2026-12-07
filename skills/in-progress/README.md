@@ -8,7 +8,8 @@ The plugin will not give you these. Install one directly:
 npx skills@latest add Dbaker1298/skills --skill <name> --agent '*' -y
 ```
 
-Name the skill, and mind the spelling: `--skill <name>` with a space. The `--skill=<name>` form is accepted and then ignored, so with `-y` it installs all 30 skills in the repository instead of the one you asked for.
+Name the skill, and mind the spelling: `--skill <name>` with a space. The `--skill=<name>` form is accepted and then ignored, so with `-y` it installs every skill in the repository instead of the one you asked for.
 
 - **[loop-me](./loop-me/SKILL.md)**: Grill yourself into implementable workflow specs over multiple sessions, using the current directory as a stateful workspace. User-invoked.
 - **[claude-handoff](./claude-handoff/SKILL.md)**: Hand the current conversation off to a fresh background agent that picks up the work immediately, seeded with a handoff summary via `claude --bg`. User-invoked.
+- **[perfect-docs](./perfect-docs/SKILL.md)**: The target state for a library's docs site: quick starts, Learn, Guides and Reference, one home per fact, concepts in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links and redirects. Model-invoked.
