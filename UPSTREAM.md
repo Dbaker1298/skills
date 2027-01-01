@@ -13,7 +13,10 @@ Mermaid's loose security level, `implement` calls `tdd` before changing
 behaviour and reviews every commit of the session, and smaller edits to
 `code-review`, `wayfinder`, `tdd`, `domain-modeling`, `grilling`, `teach`, and
 the setup skill. The `code-review` docs page now recommends
-`disableBundledSkills` for the name clash (#66). Declined: the rename of
+`disableBundledSkills` for the name clash (#66). Review of that port changed one
+passage away from upstream's text: `wayfinder` asks about the fog only once no
+ticket is open, since an empty frontier can also mean the remaining tickets are
+claimed or blocked. Declined: the rename of
 `chief-of-staff` to `ea`, because the skill is promoted here and a rename would
 break it for existing installs. Skipped: edits to skills this repository does
 not carry, upstream's changesets and out-of-scope notes, its `AGENTS.md` and
