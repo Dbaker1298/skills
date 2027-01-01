@@ -43,6 +43,8 @@ Miss any one of the ADR's three tests and there is no ADR. An easily-reversed de
 
 The `GLOSSARY.md` rule is the one to actually hold onto, because it is the one most easily broken. **It is a glossary and nothing else.** Left unchecked, a model treats "write to `GLOSSARY.md`" as permission to persist every answer you give, and the file turns into a running spec. Expect this rather than hoping against it: the instruction to keep the file a glossary is a sentence in a skill, and a session that has just produced a decision will look for somewhere to put it.
 
+A generic noun (action, event, status, type) that would mean two things in one context gets **qualified** with the concept that owns it: **Message Action**, not **Action**. Across contexts it stays bare, because the context already qualifies it.
+
 ## Cross-referencing, and where it stops
 
 The move that makes the skill click: when you state how something works, it checks the code and surfaces the contradiction. *"Your code cancels entire Orders, but you just said partial cancellation is possible, which is right?"* The language and the code are made to agree, out loud, before either is changed.

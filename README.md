@@ -103,7 +103,7 @@ Code work.
 - **[update-my-skills](./skills/engineering/update-my-skills/SKILL.md)**: Update a repo's skills.sh install to the latest version, review what changed, open a PR with it, and offer any new skills.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec on the issue tracker. No interview, just a synthesis of what you've discussed.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break a plan, spec, or conversation into tracer-bullet tickets with blocking edges, in a local file or as native links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work a spec or tickets describe, driving `/tdd` at pre-agreed seams and closing with `/code-review` before committing.
+- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work a spec or tickets describe, driving `/tdd` before any behaviour change, then committing and closing out with `/code-review`.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec in one run: implementer subagents in their own worktrees across the ready tickets, merged onto one integration branch.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Look back over a session and suggest improvements to the agent's environment (navigation pointers, automated checks, coding standards, tooling).
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan work too big for one session as a map of decision tickets on the issue tracker, resolved one at a time.

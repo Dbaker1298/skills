@@ -53,7 +53,7 @@ The first three ship as templates in the skill and work out of the box. Local ma
 ## Common questions
 
 **My repo still has a `CONTEXT.md`. Will setup handle it?**
-Yes. It looks for the glossary's old names, `CONTEXT.md` and `CONTEXT-MAP.md`, and offers to `git mv` them to `GLOSSARY.md` and `GLOSSARY-MAP.md`, fixing the links inside the map and the names in `docs/agents/domain.md`. Nothing moves until you confirm.
+Yes. It looks for the glossary's old names, `CONTEXT.md` and `CONTEXT-MAP.md`, and offers to `git mv` them to `GLOSSARY.md` and `GLOSSARY-MAP.md`, fixing the links inside the map and the names in `docs/agents/domain.md`. A `CONTEXT.md` that isn't a glossary of domain terms, such as an agent context file your `CLAUDE.md` links to, is left alone. Nothing moves until you confirm.
 
 **Do I have to use GitHub?**
 
