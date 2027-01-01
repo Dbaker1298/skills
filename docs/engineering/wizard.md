@@ -60,7 +60,7 @@ No. The agent writes a script; it doesn't run it. You run the script yourself, a
 
 **Can I go back and fix a value I mistyped?**
 
-Not mid-run. There is no back button: the stages run forward, and a wrong answer on stage 3 means Ctrl-C and re-run. Re-running is cheap by design, and that is the answer rather than a consolation: any value already written to `.env` is offered back as a default, so you press Enter through the stages you got right and retype only the wrong one.
+Not mid-run. There is no back button: the stages run forward, and a wrong answer on stage 3 means Ctrl-C and re-run. Re-running is cheap by design, and that is the answer rather than a consolation: any value already written to `.env` is offered back as a default, so you press Enter through the stages you got right and retype only the wrong one. The exception is a double-quoted value holding a backslash, a `$` or a `"`, which the wizard can't decode safely: it says so and asks for that one again, rather than letting a bare Enter blank it.
 
 Within a single answer, visible prompts are edited with Readline, so the arrow keys move the cursor and you can fix a typo in place. Hidden secret entry is plain `read -s`, where arrow keys insert `^[[D` and `^[[C` into the value instead; Backspace works there, so delete back to the mistake rather than trying to move the cursor into it.
 

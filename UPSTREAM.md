@@ -6,7 +6,20 @@ reviewed manually rather than merged.
 
 ## Last reviewed upstream commit
 
-`3e16bfae7f8810fc16e49adce5e7fe0773c79762`, reviewed 2026-12-06. Ported the behaviour fixes to the promoted
+`558baad362af1352fb24c7998d758ba15ed8d581`, reviewed 2027-01-01. No new skills. Ported the
+behaviour fixes to the promoted skills: `wizard` asks again for a saved value it
+cannot decode instead of wiping it, `improve-codebase-architecture` drops
+Mermaid's loose security level, `implement` calls `tdd` before changing
+behaviour and reviews every commit of the session, and smaller edits to
+`code-review`, `wayfinder`, `tdd`, `domain-modeling`, `grilling`, `teach`, and
+the setup skill. The `code-review` docs page now recommends
+`disableBundledSkills` for the name clash (#66). Declined: the rename of
+`chief-of-staff` to `ea`, because the skill is promoted here and a rename would
+break it for existing installs. Skipped: edits to skills this repository does
+not carry, upstream's changesets and out-of-scope notes, its `AGENTS.md` and
+marketplace version changes, and its site links.
+
+Previous review: `3e16bfae7f8810fc16e49adce5e7fe0773c79762`, 2026-12-06. Ported the behaviour fixes to the promoted
 skills: `code-review` now reviews uncommitted work, `implement` commits before
 reviewing, `implement-spec` delegates debugging and finishes its PR,
 `domain-modeling` replaces rather than supersedes ADRs, the setup skill decides
@@ -42,7 +55,7 @@ rename, and the removal of `resolving-merge-conflicts`.
 
 ```sh
 git fetch upstream
-git diff 3e16bfae7f8810fc16e49adce5e7fe0773c79762..upstream/main -- skills/ docs/
+git diff 558baad362af1352fb24c7998d758ba15ed8d581..upstream/main -- skills/ docs/
 ```
 
 Start from the SHA recorded above, not the seed. Read the diff, port anything worth having by hand, then update the SHA and date

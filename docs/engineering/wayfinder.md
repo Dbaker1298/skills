@@ -34,7 +34,7 @@ Four things live on it:
 
 - **Destination**: what reaching the end of this map looks like. Naming it is the first act of charting, before any ticket exists, because the destination fixes the scope every ticket is measured against.
 - **Decisions so far**: one line per closed ticket, each linking to where the detail actually lives.
-- **Not yet specified**: the **fog of war**. Decisions you can tell are coming but cannot yet phrase sharply. The test for fog versus ticket is whether you can state the question precisely *now*, not whether you can answer it. Resolving a ticket clears the fog ahead of it and graduates whatever is now specifiable into fresh tickets.
+- **Not yet specified**: the **fog of war**. Decisions you can tell are coming but cannot yet phrase sharply. The test for fog versus ticket is whether you can state the question precisely *now*, not whether you can answer it. Resolving a ticket clears the fog ahead of it and graduates whatever is now specifiable into fresh tickets. The map isn't done until this section is empty: when no ticket is left to take and fog remains, the session asks you how to turn it into tickets.
 - **Out of scope**: work ruled beyond the destination. Fog only ever gathers *toward* the destination, so out-of-scope work is closed and never graduates.
 
 The **frontier** is the open, unblocked, unclaimed tickets (the edge of the known). A session claims a ticket by assigning it to itself before doing any work, so the assignee *is* the claim and concurrent sessions skip it. Tickets are referred to by name throughout, never by a bare `#42`; a wall of issue numbers is illegible in narration.
@@ -52,7 +52,7 @@ Every ticket carries a `wayfinder:<type>` label, and the label is the only place
 
 `task` is the only type that *does* rather than decides, and it earns its place by unblocking a decision, never by delivering a piece of the destination. It is also the type most easily mis-read: an agent takes it for an implementation step and starts writing product code inside the map.
 
-Research is the only exception to *one ticket per session*.
+Research is the only exception to *one ticket per session*. A research ticket always blocks a `grilling` ticket where its findings are discussed, so a fact it turns up never settles a decision by itself.
 
 ## Common questions
 

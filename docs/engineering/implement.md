@@ -33,10 +33,10 @@ If the tickets came from [to-tickets](./to-tickets.md), the tracker they live on
 A run is five beats, in order:
 
 1. Read the ticket and its spec, if it has one, and work out the seams.
-2. Drive [tdd](./tdd.md) at the pre-agreed seams, one red-green slice at a time.
+2. Before changing any behaviour, drive [tdd](./tdd.md), which confirms the seams with you, one red-green slice at a time.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
-5. Commit to the current branch, then run [code-review](./code-review.md) and commit any fixes on top.
+5. Commit to the current branch, then run [code-review](./code-review.md) over every commit the session made, and commit any fixes on top.
 
 One run covers one ticket. The tickets [to-tickets](./to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh context window, so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, which is what makes the previous ticket's context disposable.
 
@@ -44,7 +44,7 @@ One run covers one ticket. The tickets [to-tickets](./to-tickets.md) produces ar
 
 The idea the skill runs on is the **seam**: the public boundary you observe behaviour at, without reaching inside. Tests live at seams. Working at a seam agreed before any code is written is what keeps the tests durable, because the implementation underneath can be rewritten without the tests moving.
 
-The word "pre-agreed" is doing real work, and it is also the skill's weakest joint. Nothing inside `implement` agrees the seams. `tdd` is the skill that asks, and it refuses to write a test at an unconfirmed seam. So in practice the agreement happens either upstream in the spec, or in the first exchange of the run. If it happens nowhere, the precondition never fires and the run quietly becomes "just write the code". Naming the seams in the spec is what stops that.
+The word "pre-agreed" is doing real work, and it is also the skill's weakest joint. Nothing inside `implement` agrees the seams. `tdd` is the skill that asks, and it refuses to write a test at an unconfirmed seam. So in practice the agreement happens either upstream in the spec, or in the first exchange of the run. The skill calls `tdd` before it changes any behaviour, so that exchange comes ahead of the code. Naming the seams in the spec is what keeps it short.
 
 ## Common questions
 
@@ -75,7 +75,7 @@ Probably the ticket is too big rather than the skill being misused. A run does c
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build. Given a ticket reference, the first thing it tells you is that ticket's title.
-- You can see an actual `/tdd` invocation in the trace, not just tests appearing in the diff.
+- You can see an actual `/tdd` invocation in the trace, ahead of the first behaviour change, not just tests appearing in the diff.
 - Typechecks and single test files run repeatedly during the run, and the full suite runs once near the end.
 - The run reaches a commit on your current branch without you prompting it to carry on.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
